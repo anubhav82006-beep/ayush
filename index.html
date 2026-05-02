@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at top,#1a1a1a,#000);
+  color: white;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* START BUTTON */
+#startBtn {
+  margin-top: 45%;
+  padding: 15px 35px;
+  font-size: 20px;
+  border-radius: 30px;
+  background: linear-gradient(45deg,pink,hotpink);
+  border: none;
+  color: white;
+  box-shadow: 0 0 20px pink;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px pink; }
+  to { box-shadow: 0 0 30px hotpink; }
+}
+
+/* GIFT */
+#gift {
+  font-size: 100px;
+  margin-top: 40%;
+  display: none;
+  cursor: pointer;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+/* CONTENT */
+#content { display: none; }
+
+h1 {
+  margin-top: 10%;
+  animation: fadeIn 2s;
+}
+
+/* TEXT */
+#text {
+  font-size: 26px;
+  margin-top: 20px;
+  min-height: 40px;
+}
+
+/* FINAL */
+#final {
+  font-size: 34px;
+  color: gold;
+  opacity: 0;
+  margin-top: 25px;
+  transition: 1s;
+  text-shadow: 0 0 20px gold;
+}
+
+.zoom {
+  animation: zoomIn 1s forwards;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.5); }
+  to { transform: scale(1.2); }
+}
+
+/* IMAGE */
+#slide {
+  width: 240px;
+  height: 240px;
+  border-radius: 20px;
+  margin-top: 20px;
+  object-fit: cover;
+  transition: opacity 1s;
+  box-shadow: 0 0 20px white;
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* CONFETTI */
+.confetti {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+
+/* FIREWORK */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: yellow;
+  border-radius: 50%;
+  animation: explode 1s forwards;
+}
+
+@keyframes explode {
+  to { transform: scale(20); opacity: 0; }
+}
+
+/* FADE */
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">Tap to Start ❤️</button>
+
+<div id="gift">🎁</div>
+
+<div id="content">
+  <h1>🎂 Happy Birthday Shambhavi 🎉</h1>
+  <div id="text"></div>
+  <img id="slide" src="photo1.jpg">
+  <div id="final">💍 Marry me 🥺 Babyy, I love you forever ❤️</div>
+</div>
+
+<iframe id="music" width="0" height="0" allow="autoplay"></iframe>
+
+<script>
+// START
+startBtn.onclick = () => {
+  startBtn.style.display = "none";
+  gift.style.display = "block";
+};
+
+// GIFT
+gift.onclick = () => {
+  gift.style.display = "none";
+  content.style.display = "block";
+
+  music.src="https://www.youtube.com/embed/jyVYaYjexnk?autoplay=1&loop=1&playlist=jyVYaYjexnk";
+
+  typing();
+};
+
+// TYPING
+const msg="Bubuu I love you so much ❤️🥺";
+let i=0;
+
+function typing(){
+  if(i<msg.length){
+    text.innerHTML+=msg.charAt(i);
+    i++;
+    setTimeout(typing,60);
+  } else {
+    setTimeout(showFinal,2000);
+  }
+}
+
+// FINAL
+function showFinal(){
+  final.style.opacity=1;
+  final.classList.add("zoom");
+  startFireworks();
+}
+
+// SLIDESHOW
+const imgs=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg"];
+let index=0;
+
+setInterval(()=>{
+  slide.style.opacity=0;
+  setTimeout(()=>{
+    index=(index+1)%imgs.length;
+    slide.src=imgs[index];
+    slide.style.opacity=1;
+  },500);
+},2500);
+
+// HEARTS
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},300);
+
+// CONFETTI
+setInterval(()=>{
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3000);
+},150);
+
+// FIREWORKS
+function startFireworks(){
+  setInterval(()=>{
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  },200);
+}
+</script>
+
+</body>
+</html>
